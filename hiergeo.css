@@ -1,6 +1,8 @@
 /* HierGeo additions on top of the shared academic theme (styles.css). */
 
-.academic-theme .hero h1 span { display: block; }
+.academic-theme .hero h1 { white-space: normal; margin-bottom: 26px; }
+.academic-theme .hero h1 span { display: block; max-width: 900px; margin: 12px auto 0; font-size: 0.6em; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
+.academic-theme .hero h1 span .nw { display: inline; margin: 0; font-size: inherit; white-space: nowrap; }
 
 .academic-theme .hero-figure { padding: 0; }
 .figure-zoom {
