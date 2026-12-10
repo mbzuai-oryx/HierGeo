@@ -10,6 +10,8 @@ Shubham Patle<sup>1</sup> · Muhammad Zaigham Zaheer<sup>1</sup> · [Salman Khan
 
 <sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence
 
+<!-- Paper: after the arXiv upload, replace the next line with [![Paper](https://img.shields.io/badge/📄_Paper-arXiv-b31b1b)](https://arxiv.org/abs/XXXX.XXXXX) -->
+![Paper](https://img.shields.io/badge/📄_Paper-arXiv_coming_soon-lightgrey)
 [![Project Page](https://img.shields.io/badge/🌐_Project-Page-blue)](https://shubhamrpatle.github.io/HierGeo/)
 [![Dataset](https://img.shields.io/badge/🤗_Dataset-HierGeo--Train-yellow)](https://huggingface.co/datasets/shubhampatle/HierGeo-Data)
 [![Models](https://img.shields.io/badge/🤗_Models-fine--tuned_checkpoints-yellow)](INSTALL.md#model-checkpoints)
