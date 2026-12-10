@@ -1,8 +1,11 @@
 /* HierGeo additions on top of the shared academic theme (styles.css). */
 
-.academic-theme .hero h1 { white-space: normal; margin-bottom: 26px; }
-.academic-theme .hero h1 span { display: block; max-width: 900px; margin: 12px auto 0; font-size: 0.6em; line-height: 1.15; letter-spacing: -0.03em; text-wrap: balance; }
-.academic-theme .hero h1 span .nw { display: inline; margin: 0; font-size: inherit; white-space: nowrap; }
+.academic-theme .hero h1.paper-title { white-space: normal; max-width: 1040px; margin: 0 auto 30px; font-size: clamp(30px, 3.5vw, 50px); font-weight: 700; line-height: 1.16; letter-spacing: -0.025em; text-wrap: balance; }
+.academic-theme .hero h1.paper-title span { display: inline; color: inherit; font-size: inherit; letter-spacing: inherit; }
+.academic-theme .hero h1.paper-title .brand { color: var(--cyan-strong); }
+.academic-theme .hero h1.paper-title .nw { white-space: nowrap; }
+.academic-theme .hero h1.paper-title .title-break { display: none; }
+@media (min-width: 700px) { .academic-theme .hero h1.paper-title { text-wrap: wrap; } .academic-theme .hero h1.paper-title .title-break { display: inline; } }
 
 .academic-theme .hero-figure { padding: 0; }
 .figure-zoom {
