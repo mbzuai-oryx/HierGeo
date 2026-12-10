@@ -66,4 +66,4 @@ Our fine-tuned checkpoints (the weights evaluated in the paper) are on Hugging F
 | CLIP-(Ours), ViT-L/14 (224 px) | `hf_clip` | [`shubhampatle/HierGeo-CLIP-ViT-L-14`](https://huggingface.co/shubhampatle/HierGeo-CLIP-ViT-L-14) |
 | SigLIP2-(Ours), L/16 (512 px) | `hf_siglip` | [`shubhampatle/HierGeo-SigLIP2-L-16-512`](https://huggingface.co/shubhampatle/HierGeo-SigLIP2-L-16-512) |
 
-The in-browser search on the [project page](https://shubhamrpatle.github.io/HierGeo/#demo) uses the fine-tuned CLIP model and the [demo index](https://huggingface.co/datasets/shubhampatle/HierGeo-Demo); the scripts that build that index are in [`scripts/demo/`](scripts/demo).
+The in-browser search on the [project page](https://mbzuai-oryx.github.io/HierGeo/#demo) uses the fine-tuned CLIP model and the [demo index](https://huggingface.co/datasets/shubhampatle/HierGeo-Demo); the scripts that build that index are in [`scripts/demo/`](scripts/demo).
