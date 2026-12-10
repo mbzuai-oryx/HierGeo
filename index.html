@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="HierGeo: place-aware image-text retrieval for Earth observation, with POI-grounded satellite captions and a diagnostic benchmark.">
+  <link rel="canonical" href="https://shubhamrpatle.github.io/HierGeo/">
+  <meta property="og:title" content="HierGeo">
+  <meta property="og:description" content="POI-grounded satellite captions and a diagnostic benchmark for place-constrained Earth-observation retrieval.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shubhamrpatle.github.io/HierGeo/">
+  <meta property="og:image" content="https://shubhamrpatle.github.io/HierGeo/assets/figures/teaser.png">
+  <meta property="og:image:alt" content="HierGeo overview: POI-grounded captions and place-constrained retrieval">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HierGeo">
+  <meta name="twitter:description" content="POI-grounded satellite captions and a diagnostic benchmark for place-constrained Earth-observation retrieval.">
+  <meta name="twitter:image" content="https://shubhamrpatle.github.io/HierGeo/assets/figures/teaser.png">
+  <title>HierGeo · Place-Aware Image-Text Retrieval for Earth Observation</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="hiergeo.css">
+  <script defer src="place-parser.js"></script>
+  <script defer src="retrieval.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body class="academic-theme">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <nav class="side-nav" aria-label="Page sections" data-nav>
+    <a class="is-active" href="#teaser">Overview</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#demo">Try search</a>
+    <a href="#data">Data</a>
+    <a href="#results">Results</a>
+    <a href="#limitations">Notes</a>
+    <a href="#citation">Citation</a>
+  </nav>
+
+  <main id="main">
+    <section class="hero" id="teaser">
+      <div class="hero-grid section-shell">
+        <div class="hero-copy reveal">
+          <h1>HierGeo <span>Place-Constrained EO Retrieval</span></h1>
+          <p class="hero-subtitle">Place-Aware Image-Text Retrieval for Earth Observation</p>
+
+          <div class="authors" aria-label="Paper authors">
+            <span>Shubham Patle<sup>1</sup></span>
+            <span>Muhammad Zaigham Zaheer<sup>1</sup></span>
+            <a href="https://salman-h-khan.github.io/" target="_blank" rel="noreferrer">Salman Khan<sup>1</sup></a>
+          </div>
+
+          <p class="affiliations"><sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence</p>
+
+          <div class="affiliation-logos" aria-label="Paper affiliations">
+            <a class="affiliation-logo-link" href="https://mbzuai.ac.ae/" target="_blank" rel="noreferrer" aria-label="Visit the Mohamed bin Zayed University of Artificial Intelligence website">
+              <img class="affiliation-logo affiliation-logo-mbzuai" src="assets/affiliations/mbzuai.png" width="3304" height="1109" alt="Mohamed bin Zayed University of Artificial Intelligence">
+            </a>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://github.com/shubhamrpatle/HierGeo" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.57 9.57 0 0 1 12 6.82a9.5 9.5 0 0 1 2.5.34c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.76c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              Code
+            </a>
+            <a class="button button-muted" href="https://huggingface.co/datasets/shubhampatle/HierGeo-Data" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zm0 0v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              Data
+            </a>
+            <a class="button button-muted" href="https://huggingface.co/shubhampatle/HierGeo-SigLIP2-L-16-512" target="_blank" rel="noreferrer">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>
+              Models
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero-media hero-figure reveal" data-delay="1">
+          <button class="figure-zoom" type="button" data-lightbox="assets/figures/teaser.png" data-caption="Overview of HierGeo.">
+            <img src="assets/figures/teaser.png" width="2547" height="1018" alt="Existing EO retrieval versus HierGeo, row by row. Captions: a template caption names no location, while HierGeo-Train captions name the category, visible objects, city and country. Benchmarks: RSICD asks for one paired image among 1,093, while HierGeo-Bench has 23,470 place-constrained queries judged over all 464,553 patches. Search: for Industrial in Izmir, Turkey, ranking the whole corpus returns industrial scenes from Malaysia, the USA and Indonesia, while routing to the Izmir shard returns Izmir images.">
+          </button>
+          <figcaption><strong>Existing EO retrieval vs. HierGeo.</strong> Each row pairs a limitation of current EO retrieval with the contribution that addresses it: captions that name the place (HierGeo-Train), place-constrained queries judged over the whole corpus (HierGeo-Bench), and routing to the named place before ranking. The search row shows the query &ldquo;Industrial in Izmir, Turkey&rdquo;: ranking all 464,553 patches returns scenes from the wrong countries, while restricting the search to the patches of Izmir first returns relevant images.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section contributions-section" id="highlights">
+      <div class="section-shell">
+        <div class="main-contributions reveal">
+          <div class="contributions-heading">
+            <p class="kicker">Highlights</p>
+            <h2>A corpus, a benchmark, and a reference retrieval system</h2>
+          </div>
+
+          <div class="contribution-grid">
+            <article class="contribution-card efficiency-card">
+              <div class="contribution-title">
+                <span class="contribution-number">1</span>
+                <h3>HierGeo-Train</h3>
+              </div>
+              <p class="efficiency-summary">Sub-metre 512×512 RGB patches from Core-Five, each captioned with a scene category, visible attributes, and the patch's city and country taken from co-located Foursquare POIs.</p>
+              <div class="contribution-stats">
+                <div class="contribution-stat"><span class="accent-label">464,553&nbsp;patches</span></div>
+                <div class="contribution-stat"><span class="accent-label">140&nbsp;countries · 2,460&nbsp;cities</span></div>
+              </div>
+            </article>
+
+            <article class="contribution-card">
+              <div class="contribution-title">
+                <span class="contribution-number">2</span>
+                <h3>HierGeo-Bench</h3>
+              </div>
+              <p class="contribution-summary">23,470 templated queries at the country, city, and fine-grained level. Relevance comes from metadata over the full corpus, and 4,454 queries have at least one relevant patch.</p>
+              <div class="accuracy-points">
+                <span>Metadata-only baselines included</span>
+                <span>Paired bootstrap significance</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="contribution-point-grid">
+            <article class="contribution-point">
+              <span class="contribution-point-number">01</span>
+              <div>
+                <h3>Routing does most of the work</h3>
+                <p>Searching all 464,553 patches gives nDCG@10 of at most 0.003 for every model. Restricting search to the named country raises it to 0.24–0.28, and to the named city to 0.45–0.52. For patches without place labels, a learned router on the stored image embeddings recovers 70–80% of the country-filter gain on held-out scenes, provided labelled imagery of the same areas is available.</p>
+              </div>
+            </article>
+            <article class="contribution-point">
+              <span class="contribution-point-number">02</span>
+              <div>
+                <h3>Metadata alone beats every visual ranker</h3>
+                <p>Inside the same shards, a lexical match between the query category and stored POI fields reaches 0.626 nDCG@10, above every vision–language model we tested. HierGeo-Bench reports these metadata-only baselines next to every visual ranker.</p>
+              </div>
+            </article>
+            <article class="contribution-point">
+              <span class="contribution-point-number">03</span>
+              <div>
+                <h3>Fine-tuning transfers to external benchmarks</h3>
+                <p>Fine-tuning SigLIP2-L on HierGeo-Train raises mean zero-shot accuracy on seven EO classification benchmarks from 58.47% to 61.88%, and RSICD/RSITMD mean recall from 32.49% to 34.85%, second behind Git-RSCLIP (37.97%) among models not trained in-domain.</p>
+              </div>
+            </article>
+            <article class="contribution-point">
+              <span class="contribution-point-number">04</span>
+              <div>
+                <h3>A simple, auditable reference system</h3>
+                <p>A deterministic place parser routes each query to its country or city shard, or abstains to global search. Any CLIP-style dual encoder then ranks the shard. Fine-tuning improves both models on the benchmark (CLIP +0.036, SigLIP2 +0.018 nDCG@10).</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>Try Place-Constrained Search</h2>
+          <p class="section-lede">The reference system, running in your browser on the real HierGeo-Train index. Type a scene and a place: the parser picks the shard, and the fine-tuned CLIP model ranks the images in it.</p>
+        </div>
+
+        <div class="parser-demo reveal" data-parser-demo>
+          <form class="parser-form" data-parser-form>
+            <label class="sr-only" for="parser-input">Query</label>
+            <input id="parser-input" type="text" autocomplete="off" spellcheck="false" value="Park in Irbid, Jordan" data-parser-input>
+            <button class="button button-primary" type="submit">Search</button>
+          </form>
+          <div class="parser-examples" aria-label="Example queries">
+            <button type="button" data-example>Park in Irbid, Jordan</button>
+            <button type="button" data-example>Industrial in Brazil</button>
+            <button type="button" data-example>Park in Porto Alegre, Brazil</button>
+            <button type="button" data-example>Industrial in Izmir, Turkey</button>
+            <button type="button" data-example>football stadium in Turkey</button>
+            <button type="button" data-example>Airports in Brazil</button>
+            <button type="button" data-example>solar farms in South America</button>
+            <button type="button" data-example>ships in a harbor</button>
+          </div>
+          <div class="parser-result" data-parser-result aria-live="polite">Loading gazetteer…</div>
+          <p class="search-status" data-search-status aria-live="polite">Press Search to retrieve images from the routed shard.</p>
+          <div class="search-grid" data-search-results></div>
+          <p class="parser-note">The parser matches the longest country name or unambiguous alias, then a city of that country that ends the place phrase. If no country is named, or the country has no patches in HierGeo-Train, it searches the whole corpus. Search runs entirely in your browser: it downloads only the embeddings of the routed shard (up to 70&nbsp;MB for the largest country), or a compressed 60&nbsp;MB index of the whole corpus when no place is routed, from the <a href="https://huggingface.co/datasets/shubhampatle/HierGeo-Demo">demo index</a>. Common scene categories are pre-embedded; other text loads the <a href="https://huggingface.co/shubhampatle/HierGeo-CLIP-ViT-L-14">text encoder</a> once (about 240&nbsp;MB). Previews are 256-pixel reductions; imagery &copy; respective providers via Core-Five.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section main-results-section" id="data">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>HierGeo-Train</h2>
+        </div>
+
+        <div class="sample-gallery reveal">
+          <figure class="sample-card">
+            <img src="assets/samples/151c76ec_y4096_x1536.jpg" width="512" height="512" loading="lazy" alt="Satellite patch of a roundabout and intersection in Irbid, Jordan">
+            <figcaption><em>a satellite image of Park with roundabout and intersection in Irbid, Jordan.</em><span>Attributes visible; category from POI.</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="assets/samples/54950a04_y5120_x512.jpg" width="512" height="512" loading="lazy" alt="Satellite patch of a multi-lane overpass in Portland, United States">
+            <figcaption><em>a satellite image of Commercial with multi-lane overpass in Portland, United States.</em><span>Overpass visible; "commercial" is POI-derived context.</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="assets/samples/9662c60c_y1024_x4093.jpg" width="512" height="512" loading="lazy" alt="Satellite patch of roads and urban blocks in Santiago, Chile">
+            <figcaption><em>a satellite image of Urban with horizontal road and urban area in Santiago, Chile.</em><span>Attributes describe road layout and land use.</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="assets/samples/93f1e814_y3584_x1024.jpg" width="512" height="512" loading="lazy" alt="Satellite patch of commercial buildings in Santa Cruz de la Sierra, Bolivia">
+            <figcaption><em>a satellite image of Commercial with commercial building in Santa Cruz de la Sierra, Bolivia.</em><span>Attribute matches the category.</span></figcaption>
+          </figure>
+          <figure class="sample-card">
+            <img src="assets/samples/30da3a64_y3072_x512.jpg" width="512" height="512" loading="lazy" alt="Satellite patch dominated by buildings in Chiang Mai, Thailand">
+            <figcaption><em>a satellite image of Water with water tower and urban area in Chiang Mai, Thailand.</em><span>Category (Water) is POI-derived; buildings dominate the patch.</span></figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note reveal">Released captions for five patches. The location always comes from metadata; categories and attributes are generated. Imagery © respective providers via Core-Five.</p>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>01</span>
+            <h3>Corpus statistics</h3>
+          </div>
+          <figure class="paper-table-card">
+            <div class="paper-table-image-wrap">
+              <img src="assets/tables/tab_stats.png" width="1366" height="458" alt="HierGeo-Train statistics: 464,553 pairs, 140 countries, 2,460 country-city pairs, and the distribution of ten scene categories">
+            </div>
+            <figcaption>
+              <span class="paper-table-number">Table 1</span>
+              <p><strong>HierGeo-Train statistics.</strong> Left: corpus-level properties. Word counts exclude the fixed "a satellite image of" prefix. Right: the ten scene categories stored with each patch. Ten countries contribute 60.5% of the patches, so coverage follows where POIs are dense.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>02</span>
+            <h3>Comparison with other EO image–text corpora</h3>
+          </div>
+          <figure class="paper-table-card">
+            <div class="paper-table-image-wrap">
+              <img src="assets/tables/tab_dataset_comparison.png" width="1313" height="402" alt="Comparison of large Earth-observation image-text corpora">
+            </div>
+            <figcaption>
+              <span class="paper-table-number">Table 2</span>
+              <p><strong>Large EO image–text corpora.</strong> Every HierGeo-Train caption names the city and country of its patch, taken from POI metadata rather than inferred from pixels.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>03</span>
+            <h3>HierGeo-Bench composition</h3>
+          </div>
+          <figure class="paper-table-card">
+            <div class="paper-table-image-wrap">
+              <img src="assets/tables/tab_bench_stats.png" width="1357" height="256" alt="HierGeo-Bench composition by stage">
+            </div>
+            <figcaption>
+              <span class="paper-table-number">Table 5</span>
+              <p><strong>HierGeo-Bench composition.</strong> Queries pair a scene category with a country or a city. A patch is relevant if its place matches and its stored category falls in the query's category group. The specialized stage displays the generic category while relevance follows a fine-grained label.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section main-results-section" id="results">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>Main Results</h2>
+        </div>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>01</span>
+            <h3>Place-constrained retrieval on HierGeo-Bench</h3>
+          </div>
+          <div class="paper-table-stack">
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
+                <img src="assets/tables/tab_geo.png" width="1072" height="511" alt="Rankers under identical country and city routing on HierGeo-Bench">
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 6</span>
+                <p><strong>Rankers under identical country+city routing</strong> (metrics @10, 4,454 queries with positives). Metadata rankers never see pixels, yet the lexical match (0.626 nDCG@10) beats every vision–language model. Fine-tuned SigLIP2 (0.516) is the best visual ranker, followed by fine-tuned CLIP and pretrained SigLIP2 (0.498 each), and a random order inside the shard reaches 0.282. Fine-tuned rows are highlighted.</p>
+              </figcaption>
+            </figure>
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
+                <img src="assets/tables/tab_geo_routing.png" width="1304" height="418" alt="nDCG at 10 under global, country, and country plus city routing">
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 7</span>
+                <p><strong>Where the performance comes from</strong> (nDCG@10). Left: the same rankers searching the whole corpus, the queried country's shard, or the country-and-city shard. Right: country+city routing by benchmark stage.</p>
+              </figcaption>
+            </figure>
+            <figure class="paper-table-card">
+              <div class="paper-table-image-wrap">
+                <img src="assets/tables/tab_geo_deltas.png" width="1424" height="151" alt="Change in nDCG at 10 from fine-tuning with bootstrap intervals">
+              </div>
+              <figcaption>
+                <span class="paper-table-number">Table 12</span>
+                <p><strong>Effect of fine-tuning on HierGeo-Bench</strong> (change in nDCG@10, 95% paired bootstrap intervals). Both models improve significantly overall. Inside a shard the place is fixed by the metadata filter, so the gains reflect category alignment.</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>02</span>
+            <h3>Zero-shot scene classification</h3>
+          </div>
+          <figure class="paper-table-card">
+            <div class="paper-table-image-wrap">
+              <img src="assets/tables/tab_classification.png" width="1586" height="563" alt="Zero-shot classification accuracy on seven EO benchmarks">
+            </div>
+            <figcaption>
+              <span class="paper-table-number">Table 3</span>
+              <p><strong>Zero-shot scene classification</strong> (top-1 %). All rows use one protocol, and all except MS-CLIP (§, evaluated with its own code) use our released code: the prompt "a satellite image of {class}", native resolution, and the full evaluation splits. Values in parentheses are datasets contained in a model's training data (‡) and are excluded from the ranking. Fine-tuned SigLIP2 reaches 61.88%, +3.41 points over its initialisation and the best mean among models whose training data contains none of the seven benchmarks.</p>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="results-table-group reveal">
+          <div class="results-group-heading">
+            <span>03</span>
+            <h3>Zero-shot cross-modal retrieval</h3>
+          </div>
+          <figure class="paper-table-card">
+            <div class="paper-table-image-wrap">
+              <img src="assets/tables/tab_retrieval.png" width="1310" height="728" alt="Zero-shot retrieval on RSICD and RSITMD">
+            </div>
+            <figcaption>
+              <span class="paper-table-number">Table 4</span>
+              <p><strong>Zero-shot retrieval on RSICD and RSITMD</strong> (mean of R@1/5/10 per direction). Both fine-tuned models improve their mean recall, and fine-tuned SigLIP2 (34.85) is second behind Git-RSCLIP (37.97), which is trained on more than twenty times more image–text pairs. Text-to-image retrieval gains 2–6 points while image-to-text gains 0.1–3.2 points. RemoteCLIP (‡) is trained on these datasets and is shown in parentheses.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section limitations-section" id="limitations">
+      <div class="section-shell">
+        <div class="section-intro reveal">
+          <h2>Notes</h2>
+        </div>
+        <div class="limitations-grid reveal">
+          <article>
+            <h3>Caption ablation</h3>
+            <p>In a controlled ablation at a lower learning rate, SigLIP2 fine-tuned on HierGeo-Train improves on the pretrained model on classification by 0.7 points with category-only captions, 1.7 with captions without place names, and 2.1 with full captions; the place names raise country recognition on held-out scenes by 2.5–5.5 points.</p>
+          </article>
+          <article>
+            <h3>Training procedure</h3>
+            <p>The paper checkpoints were trained without gradient synchronisation across GPUs; the released trainer synchronises gradients.</p>
+          </article>
+          <article>
+            <h3>Caption quality</h3>
+            <p>A human evaluation of more than 5,000 randomly selected samples gave an average caption rating of 84.97% and 82.61% accuracy at picking the correct caption out of four.</p>
+          </article>
+          <article>
+            <h3>Benchmark scope</h3>
+            <p>Queries are templated and the gallery is the HierGeo-Train corpus; HierGeo-Bench measures place-constrained retrieval over a known collection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section citation-section" id="citation">
+      <div class="section-shell citation-grid">
+        <div class="citation-copy reveal">
+          <p class="kicker">Citation</p>
+          <h2>HierGeo</h2>
+          <p>If you find HierGeo useful for your research, please consider citing our work.</p>
+        </div>
+
+        <div class="bibtex-card reveal">
+          <div class="bibtex-top">
+            <span>BibTeX</span>
+            <button type="button" data-copy-bib><i aria-hidden="true">⧉</i> <span>Copy</span></button>
+          </div>
+          <pre data-bibtex>@misc{patle2026hiergeo,
+  title         = {HierGeo: Place-Aware Image-Text Retrieval for Earth Observation},
+  author        = {Patle, Shubham and Zaheer, Muhammad Zaigham and Khan, Salman},
+  year          = {2026},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  note          = {arXiv identifier to be added}
+}</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" data-lightbox-dialog>
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="Close">×</button>
+    <div class="lightbox-content">
+      <img src="" alt="">
+      <p></p>
+    </div>
+  </dialog>
+</body>
+</html>
