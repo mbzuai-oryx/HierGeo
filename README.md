@@ -1,6 +1,6 @@
 # HierGeo project page
 
-Static project page for **HierGeo: Place-Aware Image-Text Retrieval for Earth Observation**. Code: <https://github.com/shubhamrpatle/HierGeo>.
+Static project page for **HierGeo: Place-Aware Image-Text Retrieval for Earth Observation**. Code: <https://github.com/mbzuai-oryx/HierGeo>.
 
 The page is plain HTML, CSS and JavaScript, so no build step is needed.
 
@@ -26,4 +26,4 @@ Then open <http://localhost:8000>. The place-parser demo loads `assets/data/plac
 
 ## Deploy with GitHub Pages
 
-Push the contents of this folder to the `gh-pages` branch of `shubhamrpatle/HierGeo`. The page is then served at <https://shubhamrpatle.github.io/HierGeo/>.
+Push the contents of this folder to the `gh-pages` branch of `mbzuai-oryx/HierGeo`. The page is then served at <https://mbzuai-oryx.github.io/HierGeo/>.
