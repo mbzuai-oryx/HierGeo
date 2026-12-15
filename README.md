@@ -136,7 +136,7 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 - **In-domain cells:** values in parentheses are datasets contained in a model's training data (‡) and are excluded from the ranking.
 - **Main result:** fine-tuned SigLIP2 reaches **61.88%**, which is +3.41 points over its initialisation and the best mean among models whose training data contains none of the seven benchmarks. Fine-tuned CLIP gains +3.02 points and improves on all seven benchmarks.
 - **Larger EO models:** Git-RSCLIP (71.85) and GeoRSCLIP (65.13) have higher means, but four and two of the seven benchmarks are among the sources of their training data. Both are trained on far more EO image–text pairs (about 10M and 5M, against roughly 0.4M).
-- **Fine-tuning data:** both fine-tuned models were trained on the HierGeo-Train training split only (419,554 image–caption pairs). In a controlled ablation on identical images, at a lower learning rate and smaller training budget, SigLIP2 improves on the pretrained model by 0.7, 1.7 and 2.1 points with category-only captions, captions without place names and full captions (59.19, 60.13 and 60.56, against 58.47).
+- **Fine-tuning data:** both fine-tuned models were trained on the HierGeo-Train training split only (419,554 image–caption pairs), using the raw captions written by the captioning model before normalisation. These are released as `training_captions/` in HierGeo-Data, together with how they differ from the released captions. In a controlled ablation on identical images, at a lower learning rate and smaller training budget, SigLIP2 improves on the pretrained model by 0.7, 1.7 and 2.1 points with category-only captions, captions without place names and full captions (59.19, 60.13 and 60.56, against 58.47).
 
 ### 🔎 Zero-shot cross-modal retrieval
 
@@ -214,7 +214,7 @@ Metadata routing needs a country and city label on every gallery patch. For patc
 - **Location:** always taken from metadata.
 - **Category and attributes:** generated. In the last example, the POI-derived category is *Water* and the patch is dominated by buildings.
 
-Imagery © respective providers via Core-Five.
+Imagery: Google Earth and USDA NAIP, via Core-Five.
 
 ## 📌 Notes
 
@@ -229,7 +229,7 @@ We thank the authors of [CLIP](https://github.com/openai/CLIP), [SigLIP / SigLIP
 
 ## ⚖️ License
 
-The code in this repository is released under the Apache 2.0 license (see [LICENSE](LICENSE)). HierGeo-Train and HierGeo-Bench are released under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) for non-commercial research use. The image patches were filtered and cropped from [Core-Five](https://huggingface.co/datasets/gajeshladhar/core-five) (CC BY-NC 3.0), and the POI-derived fields come from [Foursquare Open Source Places](https://opensource.foursquare.com/os-places/) (Apache 2.0). The gazetteer files of the optional extended parser in `hiergeo/resources/` keep the licenses of their sources: place names from [GeoNames](https://www.geonames.org/) (CC BY 4.0), demonyms from [mledoze/countries](https://github.com/mledoze/countries) (ODbL 1.0) and an English word list from [SCOWL](http://wordlist.aspell.net/).
+The code in this repository is released under the Apache 2.0 license (see [LICENSE](LICENSE)). HierGeo-Train and HierGeo-Bench are released under [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) for non-commercial research use. The fine-tuned models are released under CC BY-NC 4.0. The image patches were filtered and cropped from [Core-Five](https://huggingface.co/datasets/gajeshladhar/core-five) (CC BY-NC 3.0), whose maintainer confirmed to us in writing that its high-resolution layer comes from Google Earth and, for part of the United States, USDA NAIP, and that these sources permit non-commercial academic research use. We do not relicense the imagery: it remains subject to the terms of its original providers, and the patches are available through gated access for non-commercial research. Every patch's file name gives its Core-Five scene id and pixel offset, so the patches can also be cut directly from Core-Five. The POI-derived fields come from [Foursquare Open Source Places](https://opensource.foursquare.com/os-places/) (Apache 2.0). The gazetteer files of the optional extended parser in `hiergeo/resources/` keep the licenses of their sources: place names from [GeoNames](https://www.geonames.org/) (CC BY 4.0), demonyms from [mledoze/countries](https://github.com/mledoze/countries) (ODbL 1.0) and an English word list from [SCOWL](http://wordlist.aspell.net/).
 
 ## 📜 Citation
 

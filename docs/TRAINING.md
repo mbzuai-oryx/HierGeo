@@ -52,7 +52,7 @@ The trainer reads two TSV files, one for training and one for validation, each w
 | Initialisation | `openai/clip-vit-large-patch14` | `google/siglip2-large-patch16-512` |
 | Resolution | 224 | 512 |
 | Pairs (HierGeo-Train training split) | 419,554 | 419,554 |
-| HierGeo-Train caption text | full | full |
+| HierGeo-Train caption text | raw training captions (`training_captions/` in HierGeo-Data) | raw training captions (`training_captions/` in HierGeo-Data) |
 | Loss (`--loss`) | softmax | sigmoid |
 | Grouping | scene | scene |
 | LR / weight decay | 5e-6 / 0.05 | 5e-6 / 0.05 |
