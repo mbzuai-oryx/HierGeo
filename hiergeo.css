@@ -97,3 +97,7 @@
 }
 
 .academic-theme .hero-subtitle { white-space: normal; max-width: 980px; margin-inline: auto; }
+
+.academic-theme .contribution-stat.stat-two-line .accent-label { white-space: normal; }
+.academic-theme .contribution-stat.stat-two-line .nw { white-space: nowrap; color: inherit; font-size: inherit; font-weight: inherit; }
+.academic-theme .contribution-stat.stat-two-line .stat-sub { display: block; margin-top: 4px; color: #6b7a90; font-size: 16px; font-weight: 550; }
