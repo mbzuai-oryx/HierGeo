@@ -27,10 +27,10 @@ Earth-observation (EO) vision–language models are usually trained on category 
 
 Our reference system routes each query to its country or city shard with a deterministic place parser, then ranks the shard with a fine-tuned CLIP or SigLIP2 model. For patches without place labels, a learned router on the stored image embeddings takes the place of the metadata filter.
 
-- Fine-tuning SigLIP2-L on the HierGeo-Train training split raises mean zero-shot accuracy on seven EO classification benchmarks from 58.47% to 61.88%. It raises RSICD/RSITMD mean recall from 32.49% to 34.85%. CLIP also improves on both (53.23% to 56.24%, and 21.31% to 25.31%).
-- On HierGeo-Bench, geographic scoping lifts nDCG@10 from below 0.003 to 0.45–0.52. The gain comes from deterministic place resolution over stored metadata.
+- Fine-tuning SigLIP2-L on the HierGeo-Train training split raises mean zero-shot accuracy on seven EO classification benchmarks from 58.47% to 61.96%. It raises RSICD/RSITMD mean recall from 32.49% to 34.92%. CLIP also improves on both (53.23% to 56.20%, and 21.31% to 25.41%).
+- On HierGeo-Bench, geographic scoping lifts nDCG@10 from below 0.003 to 0.45–0.51. The gain comes from deterministic place resolution over stored metadata.
 - A **metadata-only lookup reaches 0.626**, a reference that geo-aware EO benchmarks should report.
-- Fine-tuning gives a statistically significant gain for both models (CLIP +0.036, SigLIP2 +0.018 nDCG@10), and the SigLIP2 gain holds on a gallery of scenes never seen in training.
+- Fine-tuning gives a statistically significant gain for both models (CLIP +0.034, SigLIP2 +0.015 nDCG@10), and the SigLIP2 gain holds on a gallery of scenes never seen in training.
 - For patches without place labels, a learned router on the stored image embeddings recovers 70–80% of the country-filter gain on held-out scenes of regions that the labelled archive covers.
 
 We release the benchmark together with its metadata-only baselines so that future geo-aware EO benchmarks can report them.
@@ -102,7 +102,7 @@ python scripts/search.py "Parks in Deutschland" "Residential in Kochi, India" "E
     --encoder hf_clip --model openai/clip-vit-large-patch14 --embeddings indices/clip/image_embeddings.npy
 ```
 
-On 13,923 implicit-place test queries that the released parser does not resolve, built from the benchmark queries with GeoNames names, demonyms and synthetic misspellings, fine-tuned SigLIP2 reaches nDCG@10 0.038 with the released parser, 0.475 with the extended parser (`conservative=False`) and 0.482 with the oracle route. These figures are for templated place phrases ("<category> in <place>", "<demonym> <category>"), not free-form text. The test names are drawn from the same sources as the shipped gazetteer; with about 40% of the gazetteer forms withheld, the `conservative=False` lookup reaches 0.421. All 4,454 scored benchmark queries get the same route from both parsers. Free-form text outside these templates can still be routed to a namesake (for example a misspelling one edit from another country's name); the parser is intended for the place phrases above.
+On 13,923 implicit-place test queries that the released parser does not resolve, built from the benchmark queries with GeoNames names, demonyms and synthetic misspellings, fine-tuned SigLIP2 reaches nDCG@10 0.037 with the released parser, 0.473 with the extended parser (`conservative=False`) and 0.479 with the oracle route. These figures are for templated place phrases ("<category> in <place>", "<demonym> <category>"), not free-form text. The test names are drawn from the same sources as the shipped gazetteer; with about 40% of the gazetteer forms withheld, the `conservative=False` lookup reaches 0.418. All 4,454 scored benchmark queries get the same route from both parsers. Free-form text outside these templates can still be routed to a namesake (for example a misspelling one edit from another country's name); the parser is intended for the place phrases above.
 
 ## 💡 How HierGeo-Bench Is Built
 
@@ -134,9 +134,9 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 
 - **Protocol:** one protocol for every row: prompt *"a satellite image of {class}"*, bf16 weights, native resolution, full evaluation splits. All rows except MS-CLIP (§, evaluated with its own code) were produced with [`scripts/evaluate_external.py`](scripts/evaluate_external.py). Checkpoints distributed for OpenCLIP and initialised from OpenAI weights (RemoteCLIP, SkyCLIP, CLIP-laion-RS, GeoRSCLIP) must be loaded with `--model ViT-L-14-quickgelu`; with plain `ViT-L-14` recent OpenCLIP versions use a different activation and these models score 3–5 points lower.
 - **In-domain cells:** values in parentheses are datasets contained in a model's training data (‡) and are excluded from the ranking.
-- **Main result:** fine-tuned SigLIP2 reaches **61.88%**, which is +3.41 points over its initialisation and the best mean among models whose training data contains none of the seven benchmarks. Fine-tuned CLIP gains +3.02 points and improves on all seven benchmarks.
+- **Main result:** fine-tuned SigLIP2 reaches **61.96%**, which is +3.49 points over its initialisation and the best mean among models whose training data contains none of the seven benchmarks. Fine-tuned CLIP gains +2.98 points.
 - **Larger EO models:** Git-RSCLIP (71.85) and GeoRSCLIP (65.13) have higher means, but four and two of the seven benchmarks are among the sources of their training data. Both are trained on far more EO image–text pairs (about 10M and 5M, against roughly 0.4M).
-- **Fine-tuning data:** both fine-tuned models were trained on the HierGeo-Train training split only (419,554 image–caption pairs), using the training captions. These are released as `training_captions/` in HierGeo-Data, together with how they differ from the released captions. In a controlled ablation on identical images, at a lower learning rate and smaller training budget, SigLIP2 improves on the pretrained model by 0.7, 1.7 and 2.1 points with category-only captions, captions without place names and full captions (59.19, 60.13 and 60.56, against 58.47).
+- **Fine-tuning data:** both fine-tuned models were trained on the HierGeo-Train training split only (419,554 image–caption pairs), using the released captions. In a controlled ablation on identical images, at a lower learning rate and smaller training budget, SigLIP2 improves on the pretrained model by 0.7, 1.7 and 2.1 points with category-only captions, captions without place names and full captions (59.19, 60.13 and 60.56, against 58.47).
 
 ### 🔎 Zero-shot cross-modal retrieval
 
@@ -146,8 +146,8 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 
 **Zero-shot retrieval on RSICD and RSITMD** (mean of R@1/5/10).
 
-- **Main result:** both fine-tuned models improve (CLIP +3.99, SigLIP2 +2.36). Among models not trained in-domain, fine-tuned SigLIP2 is second at 34.85, behind Git-RSCLIP (37.97), which is trained on more than twenty times more image–text pairs. RemoteCLIP (‡) is trained on these datasets and is shown in parentheses.
-- **Direction:** text-to-image gains 2–6 points, while image-to-text gains 0.1–3.2 points.
+- **Main result:** both fine-tuned models improve (CLIP +4.10, SigLIP2 +2.43). Among models not trained in-domain, fine-tuned SigLIP2 is second at 34.92, behind Git-RSCLIP (37.97), which is trained on more than twenty times more image–text pairs. RemoteCLIP (‡) is trained on these datasets and is shown in parentheses.
+- **Direction:** text-to-image gains 2–7 points, while image-to-text gains 0.4–3.0 points.
 
 ### 🌍 Place-constrained retrieval on HierGeo-Bench
 
@@ -158,8 +158,8 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 **Rankers under identical country+city routing** (metrics @10, 4,454 queries with positives).
 
 - **Metadata reference:** a metadata-only lexical match reaches 0.626 nDCG@10, above every vision–language model.
-- **Best visual ranker:** fine-tuned SigLIP2 (0.516) is the best visual ranker on all six metrics. Fine-tuned CLIP reaches 0.498, against 0.463 for the pretrained CLIP.
-- **Random-order reference:** random order within the shard reaches 0.282; the visual rankers reach 0.45–0.52.
+- **Best visual ranker:** fine-tuned SigLIP2 (0.513) is the best visual ranker on all six metrics. Fine-tuned CLIP reaches 0.497, against 0.463 for the pretrained CLIP.
+- **Random-order reference:** random order within the shard reaches 0.282; the visual rankers reach 0.45–0.51.
 
 <p align="center">
   <img src="assets/tables/tab_geo_routing.png" width="100%" alt="Effect of routing scope">
@@ -170,8 +170,8 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 | Routing scope | nDCG@10 |
 | --- | --- |
 | Global (whole corpus) | ≤ 0.003 |
-| Country shard | 0.24–0.28 |
-| Country + city shard | 0.45–0.52 |
+| Country shard | 0.24–0.27 |
+| Country + city shard | 0.45–0.51 |
 
 <p align="center">
   <img src="assets/tables/tab_geo_deltas.png" width="100%" alt="Effect of fine-tuning on HierGeo-Bench">
@@ -179,13 +179,13 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 
 **Effect of fine-tuning** (change in nDCG@10 with 95% paired-bootstrap intervals).
 
-- **CLIP:** +0.036 overall [0.031, 0.040], the larger gain. Inside a shard the place is fixed by the metadata filter, so the gain reflects category alignment.
-- **SigLIP2:** +0.018 overall [0.014, 0.022], also significant.
-- **Place recognition on unseen scenes:** asked to name the country of a patch (140 countries), both fine-tuned models improve: SigLIP2 reaches 53.4% top-1 against 23.9% pretrained, and CLIP reaches 53.7% against 26.2% (paper, App. I.8).
+- **CLIP:** +0.034 overall [0.030, 0.039], the larger gain. Inside a shard the place is fixed by the metadata filter, so the gain reflects category alignment.
+- **SigLIP2:** +0.015 overall [0.011, 0.019], also significant.
+- **Place recognition on unseen scenes:** asked to name the country of a patch (140 countries), both fine-tuned models improve: SigLIP2 reaches 53.4% top-1 against 23.9% pretrained, and CLIP reaches 55.4% against 26.2% (paper, App. I.8).
 - **Controlled caption ablation:** SigLIP2 fine-tuned on HierGeo-Train with full captions reaches 25.5% country top-1, against 20.0% with the place names removed (+5.5 points, 95% interval [4.3, 6.7]) and 23.0% with category-only captions (+2.5 [1.5, 3.5]). Place names in the captions therefore raise country recognition under controlled settings. This comparison uses a lower learning rate and a smaller training budget; under the main training settings, fine-tuned SigLIP2 reaches 53.4% (paper, App. I.11).
-- **Distance to training imagery:** 47% of the held-out patches overlap a training patch and 97% lie within 1 km of one. The SigLIP2 gain is +30.2 and +28.8 points with and without overlap, and +24.0 for the 655 patches 1–5 km away; 46 patches lie beyond 5 km.
-- **Text padding:** SigLIP and SigLIP2 queries must be padded to 64 tokens, as in their training; `scripts/evaluate_bench.py` does this by default. With shorter padding both families drop to 0.281–0.282, the level of random order (0.282).
-- **Lower-casing:** SigLIP2 was trained on lower-cased text and its tokenizer is case-sensitive ([Hugging Face documentation](https://huggingface.co/docs/transformers/en/model_doc/siglip2)). The encoder in `hiergeo/models.py` lower-cases SigLIP2 text automatically; with it, SigLIP2 reaches 0.498/0.516 (pretrained/fine-tuned). CLIP and SigLIP tokenizers lower-case internally, so their numbers do not depend on this.
+- **Distance to training imagery:** 47% of the held-out patches overlap a training patch and 97% lie within 1 km of one. The SigLIP2 gain is +30.8 and +28.2 points with and without overlap, and +23.5 for the 655 patches 1–5 km away; 46 patches lie beyond 5 km.
+- **Text padding:** SigLIP and SigLIP2 queries must be padded to 64 tokens, as in their training; `scripts/evaluate_bench.py` does this by default. With shorter padding both families drop to 0.281–0.283, the level of random order (0.282).
+- **Lower-casing:** SigLIP2 was trained on lower-cased text and its tokenizer is case-sensitive ([Hugging Face documentation](https://huggingface.co/docs/transformers/en/model_doc/siglip2)). The encoder in `hiergeo/models.py` lower-cases SigLIP2 text automatically; with it, SigLIP2 reaches 0.498/0.513 (pretrained/fine-tuned). CLIP and SigLIP tokenizers lower-case internally, so their numbers do not depend on this.
 
 ## 🧭 Routing without place labels
 
@@ -198,10 +198,10 @@ On 13,923 implicit-place test queries that the released parser does not resolve,
 Metadata routing needs a country and city label on every gallery patch. For patches without one, the paper adds a learned router.
 
 - **What it is:** two linear classifiers on the image embeddings already stored in the index, one over the 140 corpus countries and one over the cities with at least 50 labelled training patches. Their log-probabilities for the queried place are added to the image–text similarity. No extra encoder pass is needed.
-- **Result:** on held-out scenes the router reaches 0.28–0.35 nDCG@10 at country level and 0.38–0.48 with the city classifier. This is 70–80% of the gain of the country filter and 63–72% of the gain of the country+city filter. Writing the place into the query text instead reaches at most 0.180, and a router trained on permuted labels gives no gain.
-- **Against the metadata filters:** the two filters remain 0.09–0.12 and 0.19–0.22 higher.
-- **Partial labels:** when a random half of the gallery scenes lose their labels, filtering the labelled patches and routing the unlabelled ones keeps fine-tuned SigLIP2 at 0.561, against 0.432 for the filter alone and 0.661 with all labels.
-- **Scope:** the router is trained on labelled imagery of the same areas, and almost all gallery patches lie within 1 km of a router-training patch. With training patches within 5 km removed, the recovered share is 35–46%, and with a fifth of the cities withheld from router training it is 38.5–52.6%.
+- **Result:** on held-out scenes the router reaches 0.28–0.35 nDCG@10 at country level and 0.38–0.48 with the city classifier. This is 70–80% of the gain of the country filter and 63–72% of the gain of the country+city filter. Writing the place into the query text instead reaches at most 0.184, and a router trained on permuted labels gives no gain.
+- **Against the metadata filters:** the two filters remain 0.09–0.12 and 0.18–0.22 higher.
+- **Partial labels:** when a random half of the gallery scenes lose their labels, filtering the labelled patches and routing the unlabelled ones keeps fine-tuned SigLIP2 at 0.562, against 0.431 for the filter alone and 0.660 with all labels.
+- **Scope:** the router is trained on labelled imagery of the same areas, and almost all gallery patches lie within 1 km of a router-training patch. With training patches within 5 km removed, the recovered share is 35–45%, and with a fifth of the cities withheld from router training it is 38.5–51.6%.
 
 ## 👀 Qualitative Results
 
