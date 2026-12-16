@@ -127,7 +127,7 @@
               <span class="contribution-point-number">01</span>
               <div>
                 <h3>Routing does most of the work</h3>
-                <p>Searching all 464,553 patches gives nDCG@10 of at most 0.003 for every model. Restricting search to the named country raises it to 0.24–0.28, and to the named city to 0.45–0.52. For patches without place labels, a learned router on the stored image embeddings recovers 70–80% of the country-filter gain on held-out scenes, provided labelled imagery of the same areas is available.</p>
+                <p>Searching all 464,553 patches gives nDCG@10 of at most 0.003 for every model. Restricting search to the named country raises it to 0.24–0.27, and to the named city to 0.45–0.51. For patches without place labels, a learned router on the stored image embeddings recovers 70–80% of the country-filter gain on held-out scenes, provided labelled imagery of the same areas is available.</p>
               </div>
             </article>
             <article class="contribution-point">
@@ -141,14 +141,14 @@
               <span class="contribution-point-number">03</span>
               <div>
                 <h3>Fine-tuning transfers to external benchmarks</h3>
-                <p>Fine-tuning SigLIP2-L on HierGeo-Train raises mean zero-shot accuracy on seven EO classification benchmarks from 58.47% to 61.88%, and RSICD/RSITMD mean recall from 32.49% to 34.85%, second behind Git-RSCLIP (37.97%) among models not trained in-domain.</p>
+                <p>Fine-tuning SigLIP2-L on HierGeo-Train raises mean zero-shot accuracy on seven EO classification benchmarks from 58.47% to 61.96%, and RSICD/RSITMD mean recall from 32.49% to 34.92%, second behind Git-RSCLIP (37.97%) among models not trained in-domain.</p>
               </div>
             </article>
             <article class="contribution-point">
               <span class="contribution-point-number">04</span>
               <div>
                 <h3>A simple, auditable reference system</h3>
-                <p>A deterministic place parser routes each query to its country or city shard, or abstains to global search. Any CLIP-style dual encoder then ranks the shard. Fine-tuning improves both models on the benchmark (CLIP +0.036, SigLIP2 +0.018 nDCG@10).</p>
+                <p>A deterministic place parser routes each query to its country or city shard, or abstains to global search. Any CLIP-style dual encoder then ranks the shard. Fine-tuning improves both models on the benchmark (CLIP +0.034, SigLIP2 +0.015 nDCG@10).</p>
               </div>
             </article>
           </div>
@@ -281,16 +281,16 @@
           <div class="paper-table-stack">
             <figure class="paper-table-card">
               <div class="paper-table-image-wrap">
-                <img src="assets/tables/tab_geo.png" width="1072" height="511" alt="Rankers under identical country and city routing on HierGeo-Bench">
+                <img src="assets/tables/tab_geo.png" width="1073" height="513" alt="Rankers under identical country and city routing on HierGeo-Bench">
               </div>
               <figcaption>
                 <span class="paper-table-number">Table 6</span>
-                <p><strong>Rankers under identical country+city routing</strong> (metrics @10, 4,454 queries with positives). Metadata rankers never see pixels, yet the lexical match (0.626 nDCG@10) beats every vision–language model. Fine-tuned SigLIP2 (0.516) is the best visual ranker, followed by fine-tuned CLIP and pretrained SigLIP2 (0.498 each), and a random order inside the shard reaches 0.282. Fine-tuned rows are highlighted.</p>
+                <p><strong>Rankers under identical country+city routing</strong> (metrics @10, 4,454 queries with positives). Metadata rankers never see pixels, yet the lexical match (0.626 nDCG@10) beats every vision–language model. Fine-tuned SigLIP2 (0.513) is the best visual ranker, followed by pretrained SigLIP2 (0.498) and fine-tuned CLIP (0.497), and a random order inside the shard reaches 0.282. Fine-tuned rows are highlighted.</p>
               </figcaption>
             </figure>
             <figure class="paper-table-card">
               <div class="paper-table-image-wrap">
-                <img src="assets/tables/tab_geo_routing.png" width="1304" height="418" alt="nDCG at 10 under global, country, and country plus city routing">
+                <img src="assets/tables/tab_geo_routing.png" width="1303" height="419" alt="nDCG at 10 under global, country, and country plus city routing">
               </div>
               <figcaption>
                 <span class="paper-table-number">Table 7</span>
@@ -299,7 +299,7 @@
             </figure>
             <figure class="paper-table-card">
               <div class="paper-table-image-wrap">
-                <img src="assets/tables/tab_geo_deltas.png" width="1424" height="151" alt="Change in nDCG at 10 from fine-tuning with bootstrap intervals">
+                <img src="assets/tables/tab_geo_deltas.png" width="1449" height="152" alt="Change in nDCG at 10 from fine-tuning with bootstrap intervals">
               </div>
               <figcaption>
                 <span class="paper-table-number">Table 12</span>
@@ -316,11 +316,11 @@
           </div>
           <figure class="paper-table-card">
             <div class="paper-table-image-wrap">
-              <img src="assets/tables/tab_classification.png" width="1586" height="563" alt="Zero-shot classification accuracy on seven EO benchmarks">
+              <img src="assets/tables/tab_classification.png" width="1585" height="567" alt="Zero-shot classification accuracy on seven EO benchmarks">
             </div>
             <figcaption>
               <span class="paper-table-number">Table 3</span>
-              <p><strong>Zero-shot scene classification</strong> (top-1 %). All rows use one protocol, and all except MS-CLIP (§, evaluated with its own code) use our released code: the prompt "a satellite image of {class}", native resolution, and the full evaluation splits. Values in parentheses are datasets contained in a model's training data (‡) and are excluded from the ranking. Fine-tuned SigLIP2 reaches 61.88%, +3.41 points over its initialisation and the best mean among models whose training data contains none of the seven benchmarks.</p>
+              <p><strong>Zero-shot scene classification</strong> (top-1 %). All rows use one protocol, and all except MS-CLIP (§, evaluated with its own code) use our released code: the prompt "a satellite image of {class}", native resolution, and the full evaluation splits. Values in parentheses are datasets contained in a model's training data (‡) and are excluded from the ranking. Fine-tuned SigLIP2 reaches 61.96%, +3.49 points over its initialisation and the best mean among models whose training data contains none of the seven benchmarks.</p>
             </figcaption>
           </figure>
         </div>
@@ -332,11 +332,11 @@
           </div>
           <figure class="paper-table-card">
             <div class="paper-table-image-wrap">
-              <img src="assets/tables/tab_retrieval.png" width="1310" height="728" alt="Zero-shot retrieval on RSICD and RSITMD">
+              <img src="assets/tables/tab_retrieval.png" width="1307" height="730" alt="Zero-shot retrieval on RSICD and RSITMD">
             </div>
             <figcaption>
               <span class="paper-table-number">Table 4</span>
-              <p><strong>Zero-shot retrieval on RSICD and RSITMD</strong> (mean of R@1/5/10 per direction). Both fine-tuned models improve their mean recall, and fine-tuned SigLIP2 (34.85) is second behind Git-RSCLIP (37.97), which is trained on more than twenty times more image–text pairs. Text-to-image retrieval gains 2–6 points while image-to-text gains 0.1–3.2 points. RemoteCLIP (‡) is trained on these datasets and is shown in parentheses.</p>
+              <p><strong>Zero-shot retrieval on RSICD and RSITMD</strong> (mean of R@1/5/10 per direction). Both fine-tuned models improve their mean recall, and fine-tuned SigLIP2 (34.92) is second behind Git-RSCLIP (37.97), which is trained on more than twenty times more image–text pairs. Text-to-image retrieval gains 2–7 points while image-to-text gains 0.4–3.0 points. RemoteCLIP (‡) is trained on these datasets and is shown in parentheses.</p>
             </figcaption>
           </figure>
         </div>

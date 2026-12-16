@@ -8,9 +8,9 @@
   'use strict';
 
   const DEFAULTS = {
-    indexUrl: 'https://huggingface.co/datasets/shubhampatle/HierGeo-Demo/resolve/86fbffc8cbb10f44e421720d23a8a351146a73a2/',
+    indexUrl: 'https://huggingface.co/datasets/shubhampatle/HierGeo-Demo/resolve/ca31b9bda46eef1cf852d46d7539f680d3cd592a/',
     modelId: 'shubhampatle/HierGeo-CLIP-ViT-L-14',
-    modelRevision: '100bbf4407c15bcd0a87fb52774e91b22e8ad93e',
+    modelRevision: 'fd7b218b3b799c01dadb46666a542dd687a28125',
     modelDtype: 'fp16',
     transformersUrl: 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2',
   };
