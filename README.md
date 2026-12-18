@@ -10,8 +10,7 @@ Shubham Patle<sup>1</sup> · Muhammad Zaigham Zaheer<sup>1</sup> · [Salman Khan
 
 <sup>1</sup> Mohamed bin Zayed University of Artificial Intelligence
 
-<!-- Paper: after the arXiv upload, replace the next line with [![Paper](https://img.shields.io/badge/📄_Paper-arXiv-b31b1b)](https://arxiv.org/abs/XXXX.XXXXX) -->
-![Paper](https://img.shields.io/badge/📄_Paper-arXiv_coming_soon-lightgrey)
+[![Paper](https://img.shields.io/badge/📄_Paper-arXiv-b31b1b)](https://arxiv.org/abs/2612.29418)
 [![Project Page](https://img.shields.io/badge/🌐_Project-Page-blue)](https://mbzuai-oryx.github.io/HierGeo/)
 [![Dataset](https://img.shields.io/badge/🤗_Dataset-HierGeo--Train-yellow)](https://huggingface.co/datasets/shubhampatle/HierGeo-Data)
 [![Models](https://img.shields.io/badge/🤗_Models-fine--tuned_checkpoints-yellow)](INSTALL.md#model-checkpoints)
@@ -238,9 +237,10 @@ The code in this repository is released under the Apache 2.0 license (see [LICEN
   title         = {HierGeo: Place-Aware Image-Text Retrieval for Earth Observation},
   author        = {Patle, Shubham and Zaheer, Muhammad Zaigham and Khan, Salman},
   year          = {2026},
+  eprint        = {2612.29418},
   archivePrefix = {arXiv},
   primaryClass  = {cs.CV},
-  note          = {arXiv identifier to be added}
+  url           = {https://arxiv.org/abs/2612.29418}
 }
 ```
 
